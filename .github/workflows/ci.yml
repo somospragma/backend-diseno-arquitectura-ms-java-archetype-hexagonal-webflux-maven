@@ -42,6 +42,15 @@ jobs:
         run: |
           ./mvnw -B -q -DskipTests -pl domain/usecases -am install
           ./mvnw -B -pl domain/usecases org.pitest:pitest-maven:mutationCoverage
+          ./mvnw -B -pl domain/model org.pitest:pitest-maven:mutationCoverage
+      # profile:bian — aplica el renombre BIAN sobre una copia temporal y compila el resultado.
+      - name: BIAN profile (dry-run + copia temporal compilada)
+        run: |
+          python3 scripts/apply-bian-profile.py --dry-run --check
+          rm -rf "$RUNNER_TEMP/bian-copy" && mkdir -p "$RUNNER_TEMP/bian-copy"
+          rsync -a --exclude target --exclude .git ./ "$RUNNER_TEMP/bian-copy/"
+          python3 scripts/apply-bian-profile.py --target "$RUNNER_TEMP/bian-copy"
+          (cd "$RUNNER_TEMP/bian-copy" && ./mvnw -B -q -DskipTests test-compile)
       # SCA sobre el jar ejecutable: contiene las dependencias reales de runtime.
       - name: Dependency scan (trivy, HIGH/CRITICAL)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
