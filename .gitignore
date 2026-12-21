@@ -6,3 +6,5 @@ bin/
 .env
 *.log
 .DS_Store
+
+.jqwik-database

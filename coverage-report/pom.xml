@@ -25,6 +25,10 @@
         <dependency><groupId>co.com.pragma</groupId><artifactId>event-publisher</artifactId></dependency>
         <dependency><groupId>co.com.pragma</groupId><artifactId>sns-publisher</artifactId></dependency>
         <dependency><groupId>co.com.pragma</groupId><artifactId>kafka-messaging</artifactId></dependency>
+        <!-- profile:bian -->
+        <dependency><groupId>co.com.pragma</groupId><artifactId>bian-api</artifactId></dependency>
+        <!-- profile:iso20022 -->
+        <dependency><groupId>co.com.pragma</groupId><artifactId>iso20022</artifactId></dependency>
         <dependency><groupId>co.com.pragma</groupId><artifactId>app-service</artifactId></dependency>
     </dependencies>
 
@@ -59,6 +63,8 @@
                                 <resource><directory>${project.basedir}/../infrastructure/driven-adapters/event-publisher/target/classes</directory></resource>
                                 <resource><directory>${project.basedir}/../infrastructure/driven-adapters/sns-publisher/target/classes</directory></resource>
                                 <resource><directory>${project.basedir}/../infrastructure/driven-adapters/kafka-messaging/target/classes</directory></resource>
+                                <resource><directory>${project.basedir}/../infrastructure/entry-points/bian-api/target/classes</directory></resource>
+                                <resource><directory>${project.basedir}/../infrastructure/driven-adapters/iso20022/target/classes</directory></resource>
                                 <resource><directory>${project.basedir}/../application/app-service/target/classes</directory></resource>
                             </resources>
                         </configuration>
@@ -133,6 +139,13 @@
                                 <exclude>**/*WebClientConfig.*</exclude>
                                 <exclude>**/*Config.*</exclude>
                                 <exclude>co/com/pragma/accounts/grpc/v1/**</exclude>
+                                <!-- Paridad con coverageExcludes de build.gradle.kts -->
+                                <exclude>**/*Application.*</exclude>
+                                <exclude>**/dto/**</exclude>
+                                <exclude>**/entity/**</exclude>
+                                <exclude>**/*Grpc.*</exclude>
+                                <exclude>**/*OrBuilder.*</exclude>
+                                <exclude>**/*Proto.*</exclude>
                             </excludes>
                             <rules>
                                 <rule>

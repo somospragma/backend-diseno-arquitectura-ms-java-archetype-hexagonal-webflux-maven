@@ -24,6 +24,12 @@
         <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
         <archunit.version>1.3.0</archunit.version>
         <blockhound.version>1.0.9.RELEASE</blockhound.version>
+        <!-- Property-based testing (FIN-O-009). Verificar compatibilidad con JUnit Platform 6 en CI. -->
+        <jqwik.version>1.10.2</jqwik.version>
+        <!-- Perfil ISO 20022: modelo de mensajes (Prowide, Apache-2.0). pw-iso20022 SRU2025-10.4.0: verificada en Maven Central; su jar contiene MxCamt05300113 y MxCamt05300108 (camt.053 v13 y v08). Misma version en Gradle y Maven. -->
+        <prowide-iso20022.version>SRU2025-10.4.0</prowide-iso20022.version>
+        <!-- Perfil BIAN: lectura de los YAML oficiales en el test de contrato. -->
+        <snakeyaml.version>2.7</snakeyaml.version>
         <resilience4j.version>2.2.0</resilience4j.version>
         <logstash-encoder.version>8.0</logstash-encoder.version>
         <springdoc.version>2.7.0</springdoc.version>
@@ -58,6 +64,8 @@
         <module>infrastructure/helpers</module>
         <module>infrastructure/entry-points/reactive-web</module>
         <module>infrastructure/entry-points/grpc</module>
+        <!-- profile:bian -->
+        <module>infrastructure/entry-points/bian-api</module>
         <module>infrastructure/driven-adapters/r2dbc-persistence</module>
         <module>infrastructure/driven-adapters/external-api</module>
         <module>infrastructure/driven-adapters/dynamodb-persistence</module>
@@ -67,6 +75,8 @@
         <module>infrastructure/driven-adapters/event-publisher</module>
         <module>infrastructure/driven-adapters/sns-publisher</module>
         <module>infrastructure/driven-adapters/kafka-messaging</module>
+        <!-- profile:iso20022 -->
+        <module>infrastructure/driven-adapters/iso20022</module>
         <module>application/app-service</module>
         <module>coverage-report</module>
     </modules>
@@ -139,6 +149,10 @@
             <dependency><groupId>co.com.pragma</groupId><artifactId>event-publisher</artifactId><version>${project.version}</version></dependency>
             <dependency><groupId>co.com.pragma</groupId><artifactId>sns-publisher</artifactId><version>${project.version}</version></dependency>
             <dependency><groupId>co.com.pragma</groupId><artifactId>kafka-messaging</artifactId><version>${project.version}</version></dependency>
+            <!-- profile:bian -->
+            <dependency><groupId>co.com.pragma</groupId><artifactId>bian-api</artifactId><version>${project.version}</version></dependency>
+            <!-- profile:iso20022 -->
+            <dependency><groupId>co.com.pragma</groupId><artifactId>iso20022</artifactId><version>${project.version}</version></dependency>
             <dependency><groupId>co.com.pragma</groupId><artifactId>app-service</artifactId><version>${project.version}</version></dependency>
 
             <dependency><groupId>org.mapstruct</groupId><artifactId>mapstruct</artifactId><version>${mapstruct.version}</version></dependency>
@@ -146,6 +160,9 @@
             <dependency><groupId>org.springdoc</groupId><artifactId>springdoc-openapi-starter-webflux-ui</artifactId><version>${springdoc.version}</version></dependency>
             <dependency><groupId>com.tngtech.archunit</groupId><artifactId>archunit-junit5</artifactId><version>${archunit.version}</version><scope>test</scope></dependency>
             <dependency><groupId>io.projectreactor.tools</groupId><artifactId>blockhound</artifactId><version>${blockhound.version}</version><scope>test</scope></dependency>
+            <dependency><groupId>net.jqwik</groupId><artifactId>jqwik</artifactId><version>${jqwik.version}</version><scope>test</scope></dependency>
+            <dependency><groupId>org.yaml</groupId><artifactId>snakeyaml</artifactId><version>${snakeyaml.version}</version></dependency>
+            <dependency><groupId>com.prowidesoftware</groupId><artifactId>pw-iso20022</artifactId><version>${prowide-iso20022.version}</version></dependency>
         </dependencies>
     </dependencyManagement>
 

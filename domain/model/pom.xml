@@ -6,8 +6,28 @@
     <parent><groupId>co.com.pragma</groupId><artifactId>accounts-service</artifactId><version>1.0.0</version><relativePath>../../pom.xml</relativePath></parent>
     <artifactId>model</artifactId>
     <name>domain-model</name>
-
+    <!-- Java puro (sin Spring/R2DBC/Lombok). Sin dependencias de runtime; solo test: JUnit 5 y jqwik. -->
     <dependencies>
-        <dependency><groupId>org.projectlombok</groupId><artifactId>lombok</artifactId><version>${lombok.version}</version><scope>provided</scope></dependency>
+        <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
+        <!-- pitest-junit5-plugin usa el launcher del proyecto (alineado con JUnit del BOM de Boot) -->
+        <dependency><groupId>org.junit.platform</groupId><artifactId>junit-platform-launcher</artifactId><scope>test</scope></dependency>
+        <!-- Property-based testing (FIN-O-009) -->
+        <dependency><groupId>net.jqwik</groupId><artifactId>jqwik</artifactId><scope>test</scope></dependency>
     </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <configuration>
+                    <targetClasses>
+                        <param>co.com.pragma.accounts.model.*</param>
+                    </targetClasses>
+                    <targetTests>
+                        <param>co.com.pragma.accounts.model.*</param>
+                    </targetTests>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent><groupId>co.com.pragma</groupId><artifactId>accounts-service</artifactId><version>1.0.0</version><relativePath>../../../pom.xml</relativePath></parent>
+    <artifactId>iso20022</artifactId>
+    <name>driven-adapter-iso20022</name>
+    <!-- profile:iso20022 — Perfil ISO 20022 (camt.053 (v13 por defecto, v08), capa anticorrupcion). Modulo borrable: ver docs/profiles.md. -->
+    <dependencies>
+        <dependency><groupId>co.com.pragma</groupId><artifactId>model</artifactId></dependency>
+        <dependency><groupId>co.com.pragma</groupId><artifactId>ports</artifactId></dependency>
+        <dependency><groupId>io.projectreactor</groupId><artifactId>reactor-core</artifactId></dependency>
+        <!-- Modelo ISO 20022 (Prowide, Apache-2.0). El dominio NUNCA lo importa (regla ArchUnit). -->
+        <dependency><groupId>com.prowidesoftware</groupId><artifactId>pw-iso20022</artifactId></dependency>
+        <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter</artifactId></dependency>
+        <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-autoconfigure</artifactId></dependency>
+        <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
+        <dependency><groupId>org.junit.platform</groupId><artifactId>junit-platform-launcher</artifactId><scope>test</scope></dependency>
+        <dependency><groupId>net.jqwik</groupId><artifactId>jqwik</artifactId><scope>test</scope></dependency>
+        <dependency><groupId>io.projectreactor</groupId><artifactId>reactor-test</artifactId><scope>test</scope></dependency>
+        <dependency><groupId>io.projectreactor.tools</groupId><artifactId>blockhound</artifactId><scope>test</scope></dependency>
+    </dependencies>
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <!-- XSD oficiales de camt.053 (v13 y v08): fuente unica en contracts/iso20022 (sha256 en SOURCE);
+                 se copian al classpath del modulo bajo iso20022/xsd/. No se duplican en src/main/resources. -->
+            <resource>
+                <directory>${project.basedir}/../../../contracts/iso20022</directory>
+                <targetPath>iso20022/xsd</targetPath>
+                <includes>
+                    <include>camt.053.001.*.xsd</include>
+                </includes>
+            </resource>
+        </resources>
+    </build>
+</project>
