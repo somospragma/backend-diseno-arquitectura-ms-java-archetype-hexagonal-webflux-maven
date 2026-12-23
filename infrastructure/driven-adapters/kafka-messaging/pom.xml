@@ -11,12 +11,13 @@
         <dependency><groupId>co.com.pragma</groupId><artifactId>model</artifactId></dependency>
         <dependency><groupId>co.com.pragma</groupId><artifactId>ports</artifactId></dependency>
         <dependency><groupId>io.projectreactor</groupId><artifactId>reactor-core</artifactId></dependency>
-        <dependency><groupId>io.projectreactor.kafka</groupId><artifactId>reactor-kafka</artifactId></dependency>
+        <dependency><groupId>org.springframework.kafka</groupId><artifactId>spring-kafka</artifactId></dependency>
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter</artifactId></dependency>
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-autoconfigure</artifactId></dependency>
         <dependency><groupId>org.projectlombok</groupId><artifactId>lombok</artifactId><version>${lombok.version}</version><scope>provided</scope></dependency>
 
         <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
         <dependency><groupId>io.projectreactor</groupId><artifactId>reactor-test</artifactId><scope>test</scope></dependency>
+        <dependency><groupId>org.springframework.kafka</groupId><artifactId>spring-kafka-test</artifactId><scope>test</scope></dependency>
     </dependencies>
 </project>
