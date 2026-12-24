@@ -17,6 +17,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <spring-boot.version>4.0.9</spring-boot.version>
+        <kafka.version>4.2.2</kafka.version>
         <reactor-bom.version>2026.0.1</reactor-bom.version>
         <awssdk.version>2.29.20</awssdk.version>
         <lombok.version>1.18.36</lombok.version>
@@ -82,12 +83,22 @@
 
     <dependencyManagement>
         <dependencies>
-            <!-- Parche CVE-2026-110985 (kafka-clients, CRITICAL): el BOM de Boot trae 4.1.2. Quitar cuando Boot lo suba. -->
-            <dependency>
-                <groupId>org.apache.kafka</groupId>
-                <artifactId>kafka-clients</artifactId>
-                <version>4.2.2</version>
-            </dependency>
+            <!-- Parche CVE-2026-110985 (kafka-clients, CRITICAL): el BOM de Boot 4.0.x trae Kafka 4.1.2. Se fija TODA la familia
+                 (cliente y broker embebido de spring-kafka-test) para que no se mezclen versiones. Quitar al subir de Boot. -->
+            <dependency><groupId>org.apache.kafka</groupId><artifactId>kafka-clients</artifactId><version>${kafka.version}</version></dependency>
+            <dependency><groupId>org.apache.kafka</groupId><artifactId>kafka-metadata</artifactId><version>${kafka.version}</version></dependency>
+            <dependency><groupId>org.apache.kafka</groupId><artifactId>kafka-raft</artifactId><version>${kafka.version}</version></dependency>
+            <dependency><groupId>org.apache.kafka</groupId><artifactId>kafka-server</artifactId><version>${kafka.version}</version></dependency>
+            <dependency><groupId>org.apache.kafka</groupId><artifactId>kafka-server-common</artifactId><version>${kafka.version}</version></dependency>
+            <dependency><groupId>org.apache.kafka</groupId><artifactId>kafka-storage</artifactId><version>${kafka.version}</version></dependency>
+            <dependency><groupId>org.apache.kafka</groupId><artifactId>kafka-storage-api</artifactId><version>${kafka.version}</version></dependency>
+            <dependency><groupId>org.apache.kafka</groupId><artifactId>kafka-streams</artifactId><version>${kafka.version}</version></dependency>
+            <dependency><groupId>org.apache.kafka</groupId><artifactId>kafka-streams-test-utils</artifactId><version>${kafka.version}</version></dependency>
+            <dependency><groupId>org.apache.kafka</groupId><artifactId>kafka-tools</artifactId><version>${kafka.version}</version></dependency>
+            <dependency><groupId>org.apache.kafka</groupId><artifactId>kafka_2.13</artifactId><version>${kafka.version}</version></dependency>
+            <dependency><groupId>org.apache.kafka</groupId><artifactId>kafka-clients</artifactId><version>${kafka.version}</version><classifier>test</classifier></dependency>
+            <dependency><groupId>org.apache.kafka</groupId><artifactId>kafka-server-common</artifactId><version>${kafka.version}</version><classifier>test</classifier></dependency>
+            <dependency><groupId>org.apache.kafka</groupId><artifactId>kafka_2.13</artifactId><version>${kafka.version}</version><classifier>test</classifier></dependency>
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>
