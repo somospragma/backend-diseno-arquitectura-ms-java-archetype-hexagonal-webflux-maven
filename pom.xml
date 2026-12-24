@@ -82,6 +82,12 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- Parche CVE-2026-110985 (kafka-clients, CRITICAL): el BOM de Boot trae 4.1.2. Quitar cuando Boot lo suba. -->
+            <dependency>
+                <groupId>org.apache.kafka</groupId>
+                <artifactId>kafka-clients</artifactId>
+                <version>4.2.2</version>
+            </dependency>
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>
