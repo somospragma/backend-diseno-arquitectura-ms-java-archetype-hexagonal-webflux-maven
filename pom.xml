@@ -28,7 +28,7 @@
         <!-- Property-based testing (FIN-O-009). Verificar compatibilidad con JUnit Platform 6 en CI. -->
         <jqwik.version>1.10.2</jqwik.version>
         <!-- Perfil ISO 20022: modelo de mensajes (Prowide, Apache-2.0). pw-iso20022 SRU2025-10.4.0: verificada en Maven Central; su jar contiene MxCamt05300113 y MxCamt05300108 (camt.053 v13 y v08). Misma version en Gradle y Maven. -->
-        <prowide-iso20022.version>SRU2025-10.4.0</prowide-iso20022.version>
+        <prowide-iso20022.version>SRU2025-10.4.2</prowide-iso20022.version>
         <!-- Perfil BIAN: lectura de los YAML oficiales en el test de contrato. -->
         <snakeyaml.version>2.7</snakeyaml.version>
         <resilience4j.version>2.2.0</resilience4j.version>
